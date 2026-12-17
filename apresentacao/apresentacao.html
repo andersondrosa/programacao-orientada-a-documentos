@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programação Orientada a Documentos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400..700&display=swap">
+<style>
+*{box-sizing:border-box}
+section { padding:104px 128px; background:#282A36; color:#F8F8F2; font-family:'Public Sans', Arial, sans-serif; display:flex; flex-direction:column; gap:44px; }
+section.alt { background:#21222C; }
+section.accent { background:#BD93F9; color:#21222C; }
+h1, h2, h3, p, ul { margin:0; }
+h1 { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:108px; line-height:1.1; font-weight:800; letter-spacing:-4px; }
+h2 { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:60px; line-height:1.15; font-weight:700; letter-spacing:-2px; }
+h3 { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:36px; line-height:1.25; font-weight:700; }
+p, li { font-size:30px; line-height:1.4; }
+ul { padding-left:36px; }
+li { margin-bottom:10px; }
+.lead { font-size:36px; line-height:1.4; color:#C3C7DC; max-width:1560px; }
+.small { font-size:26px; line-height:1.4; color:#C3C7DC; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
+.green { color:#BD93F9; }
+.amber { color:#FF79C6; }
+.row { display:flex; gap:40px; align-items:stretch; }
+.col { flex:1; display:flex; flex-direction:column; gap:20px; }
+.fill { flex:1; }
+.panel { background:#343746; border:2px solid #4D5066; border-radius:12px; padding:36px 40px; display:flex; flex-direction:column; gap:18px; }
+.panel-green { border-color:#BD93F9; }
+.panel-amber { border-color:#FF79C6; }
+.code { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:28px; line-height:1.5; }
+.band { background:#BD93F9; color:#21222C; border-radius:12px; padding:28px 40px; }
+.band-text { font-size:36px; line-height:1.35; font-weight:700; }
+.arrow { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:60px; color:#BD93F9; align-self:center; }
+.stack { height:400px; display:flex; flex-direction:column; justify-content:flex-end; gap:10px; background:#343746; border:2px solid #4D5066; border-radius:12px; padding:20px; }
+.chip { background:#4D5066; border-radius:6px; padding:8px 18px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; line-height:1.35; }
+.chip-green { background:#BD93F9; color:#21222C; font-weight:700; }
+.chip-amber { background:#FF79C6; color:#21222C; font-weight:700; }
+table { width:100%; border-collapse:collapse; }
+th { text-align:left; font-size:26px; font-weight:600; color:#C3C7DC; padding:10px 20px 14px 0; border-bottom:2px solid #BD93F9; }
+td { text-align:left; font-size:30px; line-height:1.3; padding:15px 20px 15px 0; border-bottom:1px solid #4D5066; }
+td.file { font-family:'JetBrains Mono', 'Courier New', monospace; font-weight:700; color:#50FA7B; font-size:28px; }
+.steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:24px; }
+.step { background:#343746; border:2px solid #4D5066; border-radius:12px; padding:26px 28px; display:flex; flex-direction:column; gap:10px; }
+.step-you { background:#FF79C6; border-color:#FF79C6; color:#21222C; }
+.step-num { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; color:#BD93F9; }
+.step-you .step-num { color:#21222C; }
+.step-text { font-size:26px; line-height:1.35; }
+.dark { background:#282A36; border-color:#282A36; color:#F8F8F2; }
+@keyframes rise { from { opacity:0; transform:translateY(36px); } to { opacity:1; transform:none; } }
+@keyframes slide { from { opacity:0; transform:translateX(-48px); } to { opacity:1; transform:none; } }
+@keyframes drop { from { opacity:0; transform:translateY(-120px); } to { opacity:1; transform:none; } }
+@keyframes pop { from { opacity:0; transform:scale(.85); } to { opacity:1; transform:none; } }
+@keyframes blink { 0%, 100% { opacity:1; } 50% { opacity:0; } }
+.rise { animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+.slide { animation:slide .45s cubic-bezier(.2,.8,.2,1) both; }
+.drop { animation:drop .4s cubic-bezier(.2,.8,.2,1) both; }
+.pop { animation:pop .4s cubic-bezier(.2,.8,.2,1) both; }
+.cursor { width:26px; height:52px; background:#BD93F9; animation:blink 1s steps(1) 5; }
+.d1 { animation-delay:.08s; } .d2 { animation-delay:.16s; } .d3 { animation-delay:.24s; } .d4 { animation-delay:.32s; }
+.d5 { animation-delay:.4s; } .d6 { animation-delay:.48s; } .d7 { animation-delay:.56s; } .d8 { animation-delay:.64s; }
+.file-name { color:#50FA7B; }
+.dots { display:flex; gap:14px; margin-bottom:10px; }
+.dot { width:20px; height:20px; border-radius:10px; }
+.dot-red { background:#FF5555; } .dot-yellow { background:#F1FA8C; } .dot-green { background:#50FA7B; }
+.temp-name { color:#FFB86C; }
+td.file-temp { font-family:'JetBrains Mono', 'Courier New', monospace; font-weight:700; color:#FFB86C; font-size:28px; }
+.rule { border-left:6px solid #50FA7B; padding-left:28px; }
+.rule-temp { border-left-color:#FFB86C; }
+.bar-full { height:44px; background:#4D5066; border-radius:6px; padding:0 18px; display:flex; align-items:center; }
+.bar-tiny { height:44px; width:34px; background:#FF79C6; border-radius:6px; }
+.bar-text { font-size:26px; line-height:1.3; font-weight:600; }
+.flow { display:flex; gap:12px; align-items:center; }
+.flow-name { width:300px; font-size:30px; line-height:1.3; font-weight:700; }
+.flow .chip { flex:1 1 auto; text-align:center; padding:14px 18px; }
+td.lost { color:#FF79C6; font-weight:700; }
+table.tight th { padding:6px 20px 8px 0; }
+table.tight td { padding:9px 20px 9px 0; }
+th.title-official { color:#50FA7B; font-size:30px; border-bottom-color:#50FA7B; }
+th.title-temp { color:#FFB86C; font-size:30px; border-bottom-color:#FFB86C; }
+th.line-official { border-bottom-color:#50FA7B; }
+th.line-temp { border-bottom-color:#FFB86C; }
+td.later { color:#FF79C6; font-weight:700; }
+td.start { color:#C3C7DC; }
+.flow-big { gap:16px; }
+.flow-big .chip { font-size:32px; padding:24px 22px; }
+.flow-big .flow-name { width:340px; font-size:36px; }
+.doc-tag { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:26px; color:#C3C7DC; }
+.doc-name { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:96px; line-height:1.1; font-weight:800; letter-spacing:-3px; }
+.doc-q { font-size:40px; line-height:1.3; font-weight:700; }
+.grow-row { display:flex; align-items:center; gap:36px; }
+.grow-from { width:420px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:44px; font-weight:700; }
+.grow-to { width:520px; font-family:'JetBrains Mono', 'Courier New', monospace; font-size:44px; font-weight:700; }
+.grow-why { flex:1; font-size:30px; line-height:1.35; color:#C3C7DC; }
+.code-window { background:#191A21; border-color:#4D5066; }
+.vflow { display:flex; flex-direction:column; gap:12px; }
+.vflow .chip { font-size:30px; padding:12px 22px; }
+.flow-title { font-size:36px; line-height:1.3; font-weight:700; }
+.step-big { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:96px; line-height:1; font-weight:800; }
+.cmd { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:30px; line-height:1.4; background:#191A21; border-radius:8px; padding:14px 20px; color:#50FA7B; }
+.repo-card { background:#191A21; border:2px solid #4D5066; border-radius:20px; padding:56px 64px; display:flex; align-items:center; gap:56px; }
+.repo-owner { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:36px; color:#C3C7DC; }
+.repo-name { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:52px; line-height:1.15; font-weight:800; color:#BD93F9; letter-spacing:-1px; }
+.repo-badge { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; color:#50FA7B; border:2px solid #50FA7B; border-radius:999px; padding:4px 18px; }
+.repo-url { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:30px; color:#50FA7B; }
+
+section{width:1920px;height:1080px;overflow:hidden;position:relative}
+@media screen{
+ html,body{margin:0;height:100%;background:#282A36;overflow:hidden}
+ section{position:absolute;left:0;top:0;transform-origin:0 0;display:none}
+ section.on{display:flex}
+ #bar{position:fixed;left:0;bottom:0;height:6px;background:#FF79C6;transition:width .3s}
+}
+@media print{
+ @page{size:1920px 1080px;margin:0}
+ body{margin:0}
+ *{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section{transform:none!important;break-after:page}
+ section:last-of-type{break-after:auto}
+ #bar{display:none}
+}
+</style></head><body>
+<section id="pergunta" class="alt" lang="pt-BR" data-transition="push" style="justify-content:center;gap:72px">
+<h1 class="rise" style="font-size:124px">Como manter a IA<br><span class="amber">consistente</span>, mesmo<br>depois da compactação?</h1>
+<div class="row slide d5" style="gap:20px;align-items:center">
+<p class="code" style="font-size:36px"><span class="green">&gt;</span> Compactando a conversa...</p>
+<div class="cursor"></div>
+</div>
+
+</section>
+
+<section id="capa" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:96px;align-items:center">
+<div class="col" style="flex:1.45;gap:40px">
+<h1 class="rise" style="font-size:124px;font-style:normal;text-transform:none;translate:13px 0">Programação<br>Orientada a<br><span class="green">Documentos</span></h1>
+<p class="lead rise d3" style="translate:13px 0">A conversa é descartável. Documentos não.</p>
+</div>
+<div class="panel" style="flex:1;gap:14px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code slide d1">meu-projeto/</p>
+<p class="code slide d2">├─ <b class="amber">CLAUDE.md</b></p>
+<p class="code slide d3">├─ <b class="file-name">README.md</b></p>
+<p class="code slide d4">├─ <b class="file-name">API.md</b></p>
+<p class="code slide d5">├─ <b class="temp-name">TODO.md</b></p>
+<p class="code slide d6">└─ docs/</p>
+<p class="code slide d6">&nbsp;&nbsp;&nbsp;├─ <b class="file-name">ARCHITECTURE.md</b></p>
+<p class="code slide d7">&nbsp;&nbsp;&nbsp;├─ <b class="file-name">DECISIONS.md</b></p>
+<p class="code slide d7">&nbsp;&nbsp;&nbsp;├─ <b class="temp-name">proposals/</b></p>
+<p class="code slide d8">&nbsp;&nbsp;&nbsp;└─ <b class="temp-name">archived/</b></p>
+<div class="cursor"></div>
+</div>
+</div>
+<p class="lead rise d3" id="00278cfa" style="position:absolute;width:879px;box-sizing:border-box;top:190px;left:147px">A solução é:</p>
+
+</section>
+
+<section id="problema" class="alt" lang="pt-BR" data-transition="push" style="gap:36px">
+<h2>O contexto da conversa se perde</h2>
+<p class="lead">A IA só enxerga o que cabe na janela de contexto. Quando enche, a ferramenta compacta. Ou seja, ela troca a conversa inteira por um resumo de até 20k tokens apenas, e detalhes importantíssimos desaparecem.</p>
+<div class="col" style="flex:none;gap:12px">
+<div class="bar-full slide d1" style="width:739px;height:72px;box-sizing:border-box;translate:-6px -1px"><p class="bar-text" style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none">Conversa: até <span style="color:#50fa7b">1 milhão</span> de tokens</p></div>
+<div class="flow"><div class="bar-tiny pop d5" style="translate:0 23px"></div><p class="bar-text amber rise d6" style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none;translate:0 23px">Resumo: 20 mil tokens apenas, ou 2%</p></div>
+</div>
+<table style="transform:translate(0, 41px)">
+<tr><th style="width:690px">O que vocês conversaram (exemplo)</th><th style="width:430px">O que sobra no resumo</th><th>O que sumiu</th></tr>
+<tr><td>“Usar fila: o envio direto travava a rota”</td><td>Usa fila nos e-mails</td><td class="lost">O motivo</td></tr>
+<tr><td>“Cache não serve: trouxe dados velhos”</td><td>Cache foi avaliado</td><td class="lost">Que já deu errado</td></tr>
+<tr><td>“Nunca remova o delay da reconexão”</td><td>Reconexão ajustada</td><td class="lost">A proibição</td></tr>
+<tr><td>“Falta testar a queda do servidor”</td><td>Testes em andamento</td><td class="lost">O próximo passo exato</td></tr>
+</table>
+
+</section>
+
+<section id="automatica" lang="pt-BR" data-transition="push" style="gap:40px">
+<h2>Automática, ela chega na <span style="color:#ff79c6">pior hora</span></h2>
+<div class="row fill" style="gap:40px;align-items:stretch">
+<div class="panel panel-amber col rise d1" style="gap:20px">
+<p class="flow-title amber" style="font-size:44px" data-fit="grow">No automático</p>
+<div class="vflow">
+<p class="chip pop d1">proposta</p>
+<p class="chip pop d2">decisão</p>
+<p class="chip pop d3">código...</p>
+<p class="chip chip-amber pop d4" style="background:#ff5555">COMPACTOU</p>
+<p class="chip pop d5" style="font-size:36px;font-weight:700;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none">perdeu <b><u>98%</u></b> de contexto</p>
+</div>
+</div>
+<div class="panel panel-green col rise d3" style="gap:20px;border:2px solid #50fa7b">
+<p class="flow-title green" style="font-size:44px;color:#50fa7b" data-fit="grow">No seu controle</p>
+<div class="vflow">
+<p class="chip pop d4">código</p>
+<p class="chip pop d5">teste</p>
+<p class="chip pop d6">docs e TODO salvos</p>
+<p class="chip chip-green pop d7" style="font-size:36px;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none">&gt; /compact</p>
+</div>
+</div>
+</div>
+<div class="band rise d8" style="background:#343746"><p class="band-text" style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:60px;font-style:normal;line-height:1.15;letter-spacing:-2px;text-transform:none;color:#f8f8f2"><span style="color:#ff5555">Desligue</span> o Auto-compact.&nbsp;<br><span data-words style="font-size:36px; line-height:1.25; letter-spacing:0">Salve os arquivos e compacte você mesmo, na hora certa.</span></p></div>
+
+</section>
+
+<section id="config" class="alt" lang="pt-BR" data-transition="push" style="gap:40px">
+<h2>Antes de tudo: <span style="color:#ff79c6">duas configurações</span></h2>
+<div class="col fill" style="justify-content:center"><div class="row" style="gap:40px;align-items:stretch">
+<div class="panel panel-amber col rise d1" style="gap:22px">
+<p class="step-big amber">1</p>
+<h3>Desligue o Auto-compact</h3>
+<p class="cmd">/config → Auto-compact: off</p>
+<p>Você decide quando compactar, depois de salvar os arquivos.</p>
+</div>
+<div class="panel panel-green col rise d3" style="gap:22px">
+<p class="step-big green">2</p>
+<h3>Desligue a memória automática</h3>
+<p class="cmd">/memory → auto memory: off</p>
+<p><b class="amber">E apague o que já existir.</b> O mesmo /memory abre a pasta onde ela guarda os arquivos.</p>
+</div>
+</div>
+</div>
+<div class="band rise d6"><p class="band-text">A memória do projeto mora nos documentos, e não escondida na IA.</p></div>
+
+</section>
+
+<section id="dois-memos" lang="pt-BR" data-transition="push" style="gap:52px">
+<h2>Existem dois <span style="color:#ff5555">CLAUDE.md</span>: global e local</h2>
+<p class="lead">É o arquivo de regras que o Claude lê sozinho, sem você pedir.</p>
+<div class="row">
+<div class="panel panel-amber col rise d1" style="gap:26px">
+<h3 class="amber">Global: quem é você</h3>
+<p>Vale para <b>todos</b> os seus projetos.</p>
+<ul><li>Seu nível técnico e idioma</li><li>Seu jeito de trabalhar</li><li>Se pode ou não fazer commit e push</li></ul>
+</div>
+<div class="panel panel-green col rise d3" style="gap:26px">
+<h3 class="green">Local: como é este projeto</h3>
+<p>Vale <b>só</b> para o projeto onde ele está.</p>
+<ul><li>Quais documentos ler, e quando</li><li>Comandos de build e teste</li><li>O que nunca fazer aqui</li></ul>
+</div>
+</div>
+<div class="band rise d5"><p class="band-text">Antes de pôr no global: “isso vale em um projeto que eu ainda nem criei?”</p></div>
+<div class="row rise d7">
+<p><b class="amber">Na dúvida, deixe no local.</b> Um “sempre use Tailwind” global atrapalha até a API que nem tem interface.</p>
+
+</div>
+
+</section>
+
+<section id="mapa" class="alt" lang="pt-BR" data-transition="push" style="gap:32px">
+<h2>Cada documento responde a uma <span style="color:#ff79c6">pergunta!</span></h2>
+<table class="tight" style="transform:translate(0, 27px)">
+<tr><th class="title-official" style="width:22%">Oficiais</th><th class="line-official" style="width:28%">Pergunta</th><th class="line-official" style="width:32%">O que guarda</th><th class="line-official" style="width:18%">Quando criar</th></tr>
+<tr><td class="file">README.md</td><td>O que é e como rodo?</td><td>Entrada, com links para os oficiais</td><td class="start">Desde o início</td></tr>
+<tr><td class="file" style="color:#50dbfa">ARCHITECTURE.md</td><td>Como funciona por dentro?</td><td>Estrutura interna, para devs</td><td class="start">Desde o início</td></tr>
+<tr><td class="file">API.md</td><td>Como uso de fora?</td><td>O contrato público</td><td class="later">+ Ao crescer</td></tr>
+<tr><td class="file" style="color:#50e3fa">DECISIONS.md</td><td>Por que é assim?</td><td>Decisões e armadilhas numeradas</td><td class="later">+ Ao crescer</td></tr>
+</table>
+<table class="tight" style="transform:translate(0, 73px)">
+<tr><th class="title-temp" style="width:22%">Efêmeras</th><th class="line-temp" style="width:28%">Pergunta</th><th class="line-temp" style="width:32%">O que guarda</th><th class="line-temp" style="width:18%">Quando criar</th></tr>
+<tr><td class="file-temp" style="color:#ff5555">TODO.md</td><td>Onde parei?</td><td>Estado atual e próximos passos</td><td class="start">Desde o início</td></tr>
+<tr><td class="file-temp">proposals/*.md</td><td>O que queremos fazer?</td><td>Propostas antes de virar código</td><td class="later">+ Ao crescer</td></tr>
+<tr><td class="file-temp">archived/*.md</td><td>O que já passou?</td><td>Propostas encerradas</td><td class="later">+ Ao crescer</td></tr>
+</table>
+<div class="row rise d4">
+<div class="rule rule-temp" style="flex:1.15;transform:translate(0, 106px)"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none"><span style="color:#ffb86c"><b>Oficial nunca aponta para</b></span><b> </b><span style="color:#ff5555"><b>efêmero</b></span><span style="color:#ffb86c"><b>.</b></span> O efêmero muda ou some, e o link quebra. O contrário pode.</p></div>
+</div>
+
+</section>
+
+<section id="crescem" lang="pt-BR" data-transition="push" style="gap:0">
+<h2>Os três que nascem quando o projeto <span style="color:#ff79c6">cresce</span></h2>
+<div class="col fill" style="justify-content:center;gap:64px">
+<div class="grow-row slide d1"><p class="grow-from file-name">README</p><p class="arrow">→</p><p class="grow-to file-name">API.md</p><p class="grow-why">quando o README fica poluído</p></div>
+<div class="grow-row slide d3"><p class="grow-from file-name">ARCHITECTURE</p><p class="arrow">→</p><p class="grow-to file-name">DECISIONS.md</p><p class="grow-why">quando os motivos se perdem</p></div>
+<div class="grow-row slide d5"><p class="grow-from temp-name">TODO</p><p class="arrow">→</p><p class="grow-to temp-name">proposals/</p><p class="grow-why">quando chegam pedidos novos</p></div>
+</div>
+<div class="band rise d7"><p class="band-text">Você não cria um documento novo. Você separa um que já estava lá dentro.</p></div>
+
+</section>
+
+<section id="doc-api" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:80px;align-items:center">
+<div class="col" style="gap:28px">
+<p class="doc-tag rise">Oficial · nasce ao crescer</p>
+<h2 class="doc-name file-name rise d1">API.md</h2>
+<p class="doc-q rise d2">Como uso de fora?</p>
+<p class="rise d3">O contrato público: entradas, saídas, erros e um exemplo.</p>
+<p class="rise d4">A IA de outro projeto usa o seu sem gastar tokens com o código interno.</p>
+</div>
+<div class="panel code-window slide d3" style="flex:1.05;gap:10px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code"><span class="green">## sendEmail(to, body)</span><br>Envia pela fila. Retorna { id }.<br>Erros: InvalidAddress, QueueFull<br><br><span class="green">## Exemplo</span><br>await sendEmail(to, 'Olá')</p>
+</div>
+</div>
+<div class="band rise d6"><p class="band-text">Pode depender do que está aqui. O resto pode mudar.</p></div>
+
+</section>
+
+<section id="doc-arch" class="alt" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:80px;align-items:center">
+<div class="col" style="gap:28px">
+<p class="doc-tag rise">Oficial · desde o início</p>
+<h2 class="doc-name file-name rise d1" style="font-size:80px">ARCHITECTURE.md</h2>
+<p class="doc-q rise d2">Como funciona por dentro?</p>
+<p class="rise d3">Para quem mexe no código: módulos, fluxo e limites, em linguagem técnica.</p>
+<p class="rise d4">No começo também guarda as decisões, ainda implícitas.</p>
+</div>
+<div class="panel code-window slide d3" style="flex:0.9;gap:10px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code"><span class="green">## Módulos</span><br>api/&nbsp;&nbsp;&nbsp;&nbsp;rotas HTTP<br>queue/&nbsp;&nbsp;envio de e-mails<br>store/&nbsp;&nbsp;acesso ao banco<br><br><span class="green">## Fluxo</span><br>rota → fila → worker → SMTP</p>
+</div>
+</div>
+<div class="band rise d6" style="background:#343746"><p class="band-text" style="color:#f8f8f2"><span style="color:#50fa7b">ARCH</span> é para quem desenvolve - <span style="color:#ff79c6">API</span> é para quem usa.</p></div>
+
+</section>
+
+<section id="doc-decisions" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:80px;align-items:center">
+<div class="col" style="gap:28px">
+<p class="doc-tag rise">Oficial · nasce ao crescer · ADR</p>
+<h2 class="doc-name file-name rise d1" style="color:#5fcbfd">DECISIONS.md</h2>
+<p class="doc-q rise d2">Por que é assim?&nbsp;</p>
+<p class="rise d3">Cada decisão numerada, com o motivo. A prática tem nome: ADR, Architecture Decision Record.</p>
+<p class="rise d4" style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;font-style:normal;line-height:1.25;letter-spacing:0;text-transform:none;translate:0 42px"><b class="amber">&gt; Armadilha:</b> o erro corrigido que não pode voltar.</p>
+</div>
+<div class="panel code-window slide d3" style="flex:1;gap:10px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code"><span class="green">## D-014 · Decisão</span><br>Usar fila para e-mails.<br>Motivo: o envio direto travava a rota.<br><br><span class="amber">## D-015 · Armadilha</span><br>Não remover o delay ao reconectar.<br>Sem ele, o servidor caiu.</p>
+</div>
+</div>
+<div class="band rise d6" style="background:#FF79C6"><p class="band-text">O git lembra o que mudou. O DECISIONS lembra por quê.</p></div>
+
+</section>
+
+<section id="doc-todo" class="alt" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:80px;align-items:center">
+<div class="col" style="gap:28px">
+<p class="doc-tag rise"><span style="color:#ff79c6">Efêmero</span> · desde o início</p>
+<h2 class="doc-name temp-name rise d1" style="color:#ff5555">TODO.md</h2>
+<p class="doc-q rise d2">Onde parei?</p>
+<p class="rise d3">O estado atual e os próximos passos, como checklist.</p>
+<p class="rise d4">É o que salva você na compactação: a sessão nova lê e continua de onde parou.</p>
+</div>
+<div class="panel code-window slide d3" style="flex:1;gap:10px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code"><span style="color:#ffb86c">## Agora: fila de e-mails</span><br>- <span style="color:#50fa7b">[x]</span> Criar o worker<br>- <span style="color:#50fa7b">[x]</span> Testar o reenvio<br>- [ ] Tratar QueueFull<br><br><span style="color:#ffb86c">## Depois</span><br>- [ ] Cache de sessão</p>
+</div>
+</div>
+<div class="band rise d6" style="background:#FFB86C"><p class="band-text">Começou a sessão? Leia o TODO. Vai compactar? Atualize o TODO.</p></div>
+
+</section>
+
+<section id="doc-proposals" lang="pt-BR" data-transition="push">
+<div class="row fill" style="gap:80px;align-items:center">
+<div class="col" style="gap:28px">
+<p class="doc-tag rise"><span style="color:#ff79c6">Efêmero</span> · nasce ao crescer</p>
+<h2 class="doc-name temp-name rise d1">proposals/*</h2>
+<p class="doc-q rise d2">O que queremos fazer?</p>
+<p class="rise d3">Um pedido de correção ou de feature nova, seu ou de outra IA.</p>
+<p class="rise d4">Aprovada, vira decisão e passos no TODO. Encerrada, vai para archived/.</p>
+</div>
+<div class="panel code-window slide d3" style="flex:1;gap:10px">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="code"><span class="temp-name"># cache-de-sessao.md</span><br>Autor: IA do projeto B<br>Problema: login lento no pico<br>Proposta: cache de 5 min<br>Status: em análise</p>
+</div>
+</div>
+<div class="band rise d6" style="background:#FFB86C"><p class="band-text">Proposta é conversa. Decisão é registro.</p></div>
+
+</section>
+
+<section id="ciclo" class="alt" lang="pt-BR" data-transition="push">
+<h2>Só <span style="color:#ff79c6">vira memória</span> o que foi <span style="color:#50fa7b">testado</span> e aprovado!</h2>
+<div class="steps">
+<div class="step pop" style="translate:0 33px"><p class="step-num">1</p><h3>Proposta</h3><p class="step-text">A ideia escrita em <b class="temp-name">proposals/</b></p></div>
+<div class="step pop d1" style="translate:0 33px"><p class="step-num">2</p><h3>Decisão</h3><p class="step-text">O que e por quê, em <b class="file-name">DECISIONS.md</b></p></div>
+<div class="step pop d2" style="translate:0 33px"><p class="step-num">3</p><h3>Passos</h3><p class="step-text">A lista de tarefas no <b class="temp-name">TODO.md</b></p></div>
+<div class="step pop d3" style="translate:0 33px"><p class="step-num">4</p><h3>Código</h3><p class="step-text">A IA programa seguindo os passos</p></div>
+<div class="step pop d4" style="translate:0 38px"><p class="step-num">5</p><h3>Teste</h3><p class="step-text">O comportamento é garantido</p></div>
+<div class="step step-you pop d5" style="translate:0 38px"><p class="step-num">6</p><h3>Seu OK</h3><p class="step-text">A IA pede, você aprova</p></div>
+<div class="step pop d6" style="translate:0 38px"><p class="step-num">7</p><h3>Documentos</h3><p class="step-text">Só agora a IA atualiza os <b class="file-name">oficiais</b></p></div>
+<div class="step pop d7" style="translate:0 38px"><p class="step-num">8</p><h3>Arquivo</h3><p class="step-text">A proposta vai para <b class="temp-name">archived/</b></p></div>
+</div>
+<div class="row" style="gap:64px">
+<div class="col"><h3 class="green" style="transform:translate(0, 65px)">Por que esperar o OK?</h3><p style="transform:translate(0, 65px)">Se a IA documenta o tempo todo, ela registra tentativas que ainda vão mudar. O seu OK é o filtro.</p></div>
+<div class="col"><h3 class="green" style="transform:translate(0, 65px)">E se o contexto encher no meio?</h3><p style="transform:translate(0, 65px)">Salve onde parou no TODO.md. Depois compacte ou abra uma sessão nova sem medo: o plano está no projeto.</p></div>
+</div>
+
+</section>
+
+<section id="final" class="accent" lang="pt-BR">
+<h2 style="font-size:76px" class="rise">A IA escreve a memória.<br>Você aprova o que ela vai lembrar.</h2>
+<div class="row fill" style="gap:64px;align-items:center">
+<div class="panel dark rise d2" style="flex:1.25">
+<div class="dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+<p class="small">Exemplo para colar no seu CLAUDE.md</p>
+<p class="code"><b class="green">## Documentos</b><br>- A tarefa só termina quando código<br>&nbsp;&nbsp;e documentos dizem a mesma coisa.<br>- Terminou e testou? Peça meu OK<br>&nbsp;&nbsp;para atualizar os documentos.<br>- Decisão nova: registre em DECISIONS<br>&nbsp;&nbsp;antes de programar.<br>- Documento e código divergem?<br>&nbsp;&nbsp;Pare e me avise.<br>- Documento oficial nunca aponta<br>&nbsp;&nbsp;para TODO ou proposals.</p>
+</div>
+<div class="col rise d4" style="gap:28px">
+<h3>Documento desatualizado é memória falsa</h3>
+<p>A IA confia no que lê. Por isso, atualizar os documentos faz parte de terminar a tarefa.</p>
+<h3>Comece com três arquivos</h3>
+<p>README, ARCHITECTURE e TODO, além do CLAUDE.md. Separe os outros quando o projeto crescer.</p>
+</div>
+</div>
+
+</section>
+
+<section id="github" class="alt" lang="pt-BR" style="justify-content:center;align-items:center;gap:64px">
+<h1 class="rise" style="text-align:center">Obrigado<span style="color:#ff79c6">!</span></h1>
+<a href="https://github.com/andersondrosa/programacao-orientada-a-documentos" style="text-decoration:none;color:inherit">
+<div class="repo-card pop d3">
+<svg aria-label="Logo do GitHub" viewBox="0 0 16 16" width="200" height="200" style="flex:none"><path fill="#F8F8F2" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+<div class="col" style="gap:18px">
+<div class="row" style="gap:20px;align-items:center"><p class="repo-owner">andersondrosa /</p><p class="repo-badge">Public</p></div>
+<p class="repo-name">programacao-orientada-<br>a-documentos</p>
+<p class="small">Memória para IA em arquivos .md: CLAUDE.md, README, ARCHITECTURE, DECISIONS, TODO e proposals.</p>
+<p class="repo-url">github.com/andersondrosa/programacao-orientada-a-documentos</p>
+</div>
+</div>
+</a>
+
+</section>
+
+<div id="bar"></div>
+<script>
+const S=[...document.querySelectorAll('section')];let i=0
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);for(const s of S)s.style.transform='translate('+(innerWidth-1920*k)/2+'px,'+(innerHeight-1080*k)/2+'px) scale('+k+')'}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('on',j===i));document.body.style.background=getComputedStyle(S[i]).backgroundColor;document.getElementById('bar').style.width=(i+1)/S.length*100+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit)
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)
+ else if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()})
+addEventListener('click',e=>{if(!e.target.closest('a'))go(i+(e.clientX<innerWidth/3?-1:1))})
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1))
+fit();go((parseInt(location.hash.slice(1))||1)-1)
+</script></body></html>
